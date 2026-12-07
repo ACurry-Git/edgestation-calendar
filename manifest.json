@@ -1,0 +1,284 @@
+{
+	"$schema": "./node_modules/@edgestation/sdk/manifest.schema.json",
+	"name": "Calendar",
+	"version": "1.0.0",
+	"description": "Your calendars as a day timeline or a week: Google Calendar, Outlook or any iCal feed. Fits any cell: next events when small, a timeline when wide, a time grid when tall, seven columns for a week.",
+	"author": "ACurry-Git",
+	"minAppVersion": "0.12.0",
+	"main": "dist/main.js",
+	"icon": "icon.svg",
+	"size": {
+		"w": 2,
+		"h": 1
+	},
+	"ambient": true,
+	"permissions": [
+		"fetch"
+	],
+	"settings": [
+		{
+			"key": "view",
+			"label": "View",
+			"type": "select",
+			"default": "day",
+			"options": [
+				{
+					"value": "day",
+					"label": "Day schedule"
+				},
+				{
+					"value": "week",
+					"label": "Week"
+				}
+			]
+		},
+		{
+			"key": "dayHours",
+			"label": "Hours shown",
+			"type": "select",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Fit my events (at least 8 AM\u20136 PM)"
+				},
+				{
+					"value": "work",
+					"label": "8 AM\u20136 PM"
+				},
+				{
+					"value": "full",
+					"label": "Whole day"
+				}
+			],
+			"when": {
+				"view": "day"
+			}
+		},
+		{
+			"key": "weekStart",
+			"label": "Week starts",
+			"type": "select",
+			"default": "today",
+			"options": [
+				{
+					"value": "today",
+					"label": "Today (next 7 days)"
+				},
+				{
+					"value": "sun",
+					"label": "Sunday"
+				},
+				{
+					"value": "mon",
+					"label": "Monday"
+				}
+			],
+			"when": {
+				"view": "week"
+			}
+		},
+		{
+			"key": "cal1",
+			"label": "Calendar 1 (secret iCal address)",
+			"type": "text",
+			"secret": true,
+			"placeholder": "https://calendar.google.com/calendar/ical/\u2026/basic.ics"
+		},
+		{
+			"key": "color1",
+			"label": "Calendar 1 color",
+			"type": "select",
+			"default": "blue",
+			"options": [
+				{
+					"value": "theme",
+					"label": "Theme color"
+				},
+				{
+					"value": "blue",
+					"label": "Blue"
+				},
+				{
+					"value": "green",
+					"label": "Green"
+				},
+				{
+					"value": "red",
+					"label": "Red"
+				},
+				{
+					"value": "orange",
+					"label": "Orange"
+				},
+				{
+					"value": "purple",
+					"label": "Purple"
+				},
+				{
+					"value": "teal",
+					"label": "Teal"
+				},
+				{
+					"value": "yellow",
+					"label": "Yellow"
+				},
+				{
+					"value": "pink",
+					"label": "Pink"
+				}
+			],
+			"unless": {
+				"cal1": ""
+			}
+		},
+		{
+			"key": "cal2",
+			"label": "Calendar 2 (optional)",
+			"type": "text",
+			"secret": true,
+			"placeholder": "https://calendar.google.com/calendar/ical/\u2026/basic.ics"
+		},
+		{
+			"key": "color2",
+			"label": "Calendar 2 color",
+			"type": "select",
+			"default": "green",
+			"options": [
+				{
+					"value": "theme",
+					"label": "Theme color"
+				},
+				{
+					"value": "blue",
+					"label": "Blue"
+				},
+				{
+					"value": "green",
+					"label": "Green"
+				},
+				{
+					"value": "red",
+					"label": "Red"
+				},
+				{
+					"value": "orange",
+					"label": "Orange"
+				},
+				{
+					"value": "purple",
+					"label": "Purple"
+				},
+				{
+					"value": "teal",
+					"label": "Teal"
+				},
+				{
+					"value": "yellow",
+					"label": "Yellow"
+				},
+				{
+					"value": "pink",
+					"label": "Pink"
+				}
+			],
+			"unless": {
+				"cal2": ""
+			}
+		},
+		{
+			"key": "cal3",
+			"label": "Calendar 3 (optional)",
+			"type": "text",
+			"secret": true,
+			"placeholder": "https://calendar.google.com/calendar/ical/\u2026/basic.ics"
+		},
+		{
+			"key": "color3",
+			"label": "Calendar 3 color",
+			"type": "select",
+			"default": "orange",
+			"options": [
+				{
+					"value": "theme",
+					"label": "Theme color"
+				},
+				{
+					"value": "blue",
+					"label": "Blue"
+				},
+				{
+					"value": "green",
+					"label": "Green"
+				},
+				{
+					"value": "red",
+					"label": "Red"
+				},
+				{
+					"value": "orange",
+					"label": "Orange"
+				},
+				{
+					"value": "purple",
+					"label": "Purple"
+				},
+				{
+					"value": "teal",
+					"label": "Teal"
+				},
+				{
+					"value": "yellow",
+					"label": "Yellow"
+				},
+				{
+					"value": "pink",
+					"label": "Pink"
+				}
+			],
+			"unless": {
+				"cal3": ""
+			}
+		},
+		{
+			"key": "hours",
+			"label": "Time format",
+			"type": "select",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Automatic"
+				},
+				{
+					"value": "12",
+					"label": "12-hour (AM/PM)"
+				},
+				{
+					"value": "24",
+					"label": "24-hour"
+				}
+			]
+		},
+		{
+			"key": "refresh",
+			"label": "Refresh every",
+			"type": "select",
+			"default": "15",
+			"options": [
+				{
+					"value": "5",
+					"label": "5 minutes"
+				},
+				{
+					"value": "15",
+					"label": "15 minutes"
+				},
+				{
+					"value": "30",
+					"label": "30 minutes"
+				}
+			]
+		}
+	]
+}
